@@ -475,6 +475,8 @@ request-pull
 imap-send
 # rgit #716: subtree (add, merge, pull, push, split): every call.
 subtree
+# rgit #816: filter-branch: every call.
+filter-branch
 # rgit #640: git backfill (blobless partial clones), every call.
 backfill
 # rgit #752: show-branch (every form) and the deprecated pack-redundant.
