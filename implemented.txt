@@ -432,6 +432,12 @@ for-each-repo
 # rgit #70: http-backend (the CGI; its services run as rgit upload-pack /
 # receive-pack, or the reference programs where rgit hands them over).
 http-backend
+# rgit #820: dumb HTTP (http-fetch, http-push over WebDAV, the http:: /
+# https:: remote helpers with stateless-connect, get, fetch and push).
+http-fetch
+http-push
+remote-http
+remote-https
 # rgit #158: legacy merge plumbing and the strategy programs.
 merge-index
 merge-one-file
@@ -475,6 +481,8 @@ request-pull
 imap-send
 # rgit #716: subtree (add, merge, pull, push, split): every call.
 subtree
+# rgit #816: filter-branch: every call.
+filter-branch
 # rgit #640: git backfill (blobless partial clones), every call.
 backfill
 # rgit #752: show-branch (every form) and the deprecated pack-redundant.
