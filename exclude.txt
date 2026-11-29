@@ -9,7 +9,6 @@ t7700-repack.sh 47  # repack -adf drops trees that only the sparse index / cache
 t5516-fetch-push.sh 125  # push.useBitmaps: checks the pack-objects child process in GIT_TRACE2_EVENT (rgit #581)
 t5516-fetch-push.sh 126  # pack.usePathWalk (rgit #558)
 t5551-http-fetch-smart.sh 13  # "credential.interactive=false skips askpass" checks the trace2 region "credential interactive" (rgit #581)
-t5551-http-fetch-smart.sh 26  # "dumb clone via http-backend respects namespace": rgit has no dumb HTTP (rgit #186)
 t5559-http-fetch-smart-http2.sh 13  # trace2 region "credential interactive" (rgit #581)
 t5559-http-fetch-smart-http2.sh 26  # dumb HTTP (rgit #186)
 t5504-fetch-receive-strict.sh 6 7 8 9  # rgit refuses to send corrupt objects; the server reports an unpacker error instead of missing objects (intentional, rgit #528)
