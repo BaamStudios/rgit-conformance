@@ -1,5 +1,4 @@
 # Cases skipped on purpose in all passes: <script> <case numbers>  # reason
-t6120-describe.sh 95  # name-rev with a commit-graph and non-monotonic commit dates prints "undefined" instead of tags/D~2 (rgit #748)
 t5351-unpack-large-objects.sh 6  # counts the fsync counter events in GIT_TRACE2_EVENT, which rgit does not write (rgit #581)
 t6500-gc.sh 10 35  # progress of gc: "Computing commit graph generation numbers" and "Collecting referenced commits" are missing (rgit #513)
 t6500-gc.sh 29  # gc --cruft --prune=now runs "repack -d -l -a" instead of "repack -d -l --cruft --cruft-expiration=now --expire-to=..." (rgit #513)
@@ -17,11 +16,7 @@ t5504-fetch-receive-strict.sh 6 7 8 9  # rgit refuses to send corrupt objects; t
 t5300-pack-object.sh 2 3  # read the write_pack_file/wrote_bytes value from GIT_TRACE2_EVENT, which rgit does not write (rgit #581)
 t5510-fetch.sh 41  # fetch --atomic: git also prepares a create-only transaction for refs/remotes/origin/HEAD that the hook sees in its "preparing" state; rgit skips it when the symref exists (rgit #581)
 t5510-fetch.sh 221  # --negotiation-include: git sends "done" in the first request when the negotiator runs out, rgit waits for the ACKs and sends the common commit again (rgit #581)
-t4034-diff-words.sh 53 54  # php: the word alignment of --word-diff differs (rgit #749)
-t7400-submodule-basic.sh 69 70  # reset/ls-files of a submodule path with a trailing slash (rgit #750)
-t7400-submodule-basic.sh 107  # needs the submodule state cases 69 and 70 leave behind; while they are excluded it fails against the reference git too (passes in all passes when 69/70 run; rgit #750)
 t7406-submodule-update.sh 12  # clone does not apply url.<base>.insteadOf to the scp-like URL "local:alias-submodule" (rgit #705)
-t7406-submodule-update.sh 55  # submodule update --depth=1 of a commit outside the depth fetches more than one commit (rgit #750)
 t7810-grep.sh 39 97 217 220  # "... errors without PCRE": the reference git is built without PCRE, so -P fails there; rgit always supports -P (rgit #134)
 t7300-clean.sh 54  # "avoid traversing into ignored directories" counts the directories-visited data of the read_directory region in GIT_TRACE2_PERF output, which rgit does not log yet (rgit #581)
 t4013-diff-various.sh 139 140 141 142 143 144 145 146 147 148 149 150 151 152 154 155  # format-patch: the signature and the --attach/--inline boundary hold rgit's version string (by design; the cases pass with the version replaced)
