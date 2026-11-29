@@ -305,6 +305,9 @@ make_strict_install() {
 		chmod +x "$dir/git"
 		echo "exec-path stubbed" >"$dir/.stubbed"
 	fi
+	# rgit's own git-sh-setup / git-sh-i18n (rgit #432); older rgit
+	# without the option simply has none.
+	"$RGIT_BIN" --install-shell-libs="$dir" 2>/dev/null || :
 	for d in $DASHED
 	do
 		ln -s git "$dir/$d"
