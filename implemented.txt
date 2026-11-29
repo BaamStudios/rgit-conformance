@@ -482,3 +482,6 @@ show-branch
 pack-redundant
 # rgit fsmonitor--daemon (rgit #118): the built-in file system monitor.
 fsmonitor--daemon
+# rgit #824: scalar, the separate program (routed by its name, which needs
+# a `scalar` in the install directory, see run).
+scalar
