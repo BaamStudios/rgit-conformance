@@ -192,6 +192,7 @@ make_fallback_install() {
 		args=()
 		case "$name" in
 		git-*) sub=${name#git-}; args=("$@") ;;
+		scalar) sub=scalar; args=("$@") ;;  # rgit #824
 		*)
 			info=
 			skip=
@@ -272,7 +273,7 @@ make_fallback_install() {
 		EOF
 	} >"$dir/git"
 	chmod +x "$dir/git"
-	for d in $DASHED
+	for d in $DASHED scalar
 	do
 		ln -s git "$dir/$d"
 	done
@@ -308,6 +309,7 @@ make_strict_install() {
 	# rgit's own git-sh-setup / git-sh-i18n (rgit #432); older rgit
 	# without the option simply has none.
 	"$RGIT_BIN" --install-shell-libs="$dir" 2>/dev/null || :
+	ln -s "$RGIT_BIN" "$dir/scalar"  # rgit #824
 	for d in $DASHED
 	do
 		ln -s git "$dir/$d"
