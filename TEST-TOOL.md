@@ -244,7 +244,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | `date human` | 1 | 1 | - | M1 | C | #74 | date parsing/formatting (t0006) |
 | `date parse` | 1 | 1 | - | M1 | C | #74 | date parsing/formatting (t0006) |
 | `date relative` | 1 | 1 | - | M1 | C | #74 | date parsing/formatting (t0006) |
-| `delete-gpgsig` | 2 | 1 | - | - | ? |  | unclassified |
+| `delete-gpgsig` | 2 | 1 | - | - | B |  | rewrites a commit/tag object without its signature (t1016 fixture) |
 | `delta` | 9 | 1 | - | M1 | C | #17 | delta application (t5303) |
 | `dir-iterator` | 8 | 1 | - | - | C |  | directory iterator |
 | `dump-cache-tree` | 3 | 2 | - | M2 | B |  | reads the index cache-tree extension |
@@ -253,7 +253,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | `dump-split-index` | 26 | 2 | - | M2 | B |  | reads split index |
 | `dump-untracked-cache` | 38 | 2 | - | M2 | B |  | reads the untracked-cache extension |
 | `env-helper` | 45 | 3 | lib-git-daemon.sh, lib-httpd.sh | M1, M2 | A |  | reads an environment variable as bool/ulong |
-| `example-tap` | 1 | 1 | - | - | ? |  | unclassified |
+| `example-tap` | 1 | 1 | - | - | A |  | prints sample TAP output for the test-lib unit-test output check (t0080) |
 | `find-pack` | 50 | 2 | - | - | B |  | finds the pack that holds an object |
 | `fsmonitor-client` | 9 | 1 | - | - | B |  | queries the fsmonitor daemon of the git under test over its IPC socket (t7527) |
 | `genrandom` | 73 | 33 | - | M1, M2 | A |  | deterministic pseudo-random bytes |
@@ -261,8 +261,8 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | `getcwd` | 4 | 2 | - | M1 | A |  | prints the working directory |
 | `hexdump` | 5 | 2 | lib-unicode-nfc-nfd.sh | - | A |  | hex dump of stdin |
 | `json-writer` | 16 | 1 | - | - | C |  | JSON writer used by trace2 |
-| `lazy-init-name-hash` | 1 | 1 | - | - | ? |  | unclassified |
-| `mergesort` | 1 | 1 | - | - | ? |  | unclassified |
+| `lazy-init-name-hash` | 1 | 1 | - | - | C |  | index name-hash initialisation (t3008) |
+| `mergesort` | 1 | 1 | - | - | C |  | internal list sort (t0071) |
 | `mktemp` | 2 | 1 | - | - | C |  | git's mktemp wrapper and its error messages (t0070); library internals, likely excluded for rgit |
 | `name-hash` | 1 | 1 | - | - | C |  | pack name hashes, versions 1 and 2 (t5310) |
 | `online-cpus` | 4 | 2 | - | - | A |  | expected value: number of CPUs that hook.jobs=-1 resolves to (t1800) |
