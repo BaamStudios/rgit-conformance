@@ -236,7 +236,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | `config get_string` | 1 | 1 | - | M1 | C | #28 | config reader API (t1305, t1308, t1309) |
 | `config get_value` | 1 | 1 | - | M1 | C | #28 | config reader API (t1305, t1308, t1309) |
 | `config iterate` | 1 | 1 | - | M1 | C | #28 | config reader API (t1305, t1308, t1309) |
-| `crontab` | 5 | 1 | - | - | A |  | fake crontab |
+| `crontab` | 7 | 3 | - | - | A |  | fake crontab |
 | `date getnanos` | 18 | 1 | - | - | C | #74 | date parsing/formatting (t0006) |
 | `date show:<format>` | 4 | 2 | - | M1 | C | #74 | date parsing/formatting (t0006) |
 | `date timestamp` | 4 | 2 | - | M1 | C | #74 | date parsing/formatting (t0006) |
@@ -253,7 +253,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | `env-helper` | 14 | 2 | lib-git-daemon.sh, lib-httpd.sh | M1, M2 | A |  | reads an environment variable as bool/ulong |
 | `find-pack` | 27 | 1 | - | - | B |  | finds the pack that holds an object |
 | `fsmonitor-client` | 9 | 1 | - | - | B |  | queries the fsmonitor daemon of the git under test over its IPC socket (t7527) |
-| `genrandom` | 71 | 31 | - | M1, M2 | A |  | deterministic pseudo-random bytes |
+| `genrandom` | 72 | 32 | - | M1, M2 | A |  | deterministic pseudo-random bytes |
 | `genzeros` | 19 | 11 | - | M1, M2 | A |  | zero bytes |
 | `getcwd` | 1 | 1 | - | M1 | A |  | prints the working directory |
 | `hexdump` | 5 | 2 | lib-unicode-nfc-nfd.sh | - | A |  | hex dump of stdin |
@@ -939,6 +939,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t5537-fetch-shallow.sh | imported | - |
 | t5538-push-shallow.sh | imported | - |
 | t5539-fetch-http-shallow.sh | imported | - |
+| t5540-http-push-webdav.sh | imported | - |
 | t5541-http-push-smart.sh | M2 #65, M2 #66, M2 #87, M2 #162 | - |
 | t5542-push-http-shallow.sh | imported | - |
 | t5543-atomic-push.sh | imported | - |
@@ -948,6 +949,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t5547-push-quarantine.sh | imported | `genrandom` 1 |
 | t5548-push-porcelain.sh | imported | - |
 | t5549-fetch-push-http.sh | M2 #162 | - |
+| t5550-http-fetch-dumb.sh | imported | `genrandom` 1 |
 | t5551-http-fetch-smart.sh | M2 #66, M2 #87, M2 #162 | - |
 | t5552-skipping-fetch-negotiator.sh | imported | - |
 | t5553-set-upstream.sh | imported | - |
@@ -1102,10 +1104,12 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t6600-test-reach.sh | M2 #50 | `reach` 1 |
 | t7001-mv.sh | M2 #41 | - |
 | t7002-mv-sparse-checkout.sh | imported | - |
+| t7003-filter-branch.sh | imported | - |
 | t7004-tag.sh | imported | `ref-store for-each-reflog-ent` 2 |
 | t7005-editor.sh | M2 #122 | - |
 | t7006-pager.sh | imported | `genzeros` 1, `sigchain` 1 |
 | t7007-show.sh | imported | - |
+| t7008-filter-branch-null-sha1.sh | imported | - |
 | t7011-skip-worktree-reading.sh | imported | - |
 | t7012-skip-worktree-writing.sh | imported | - |
 | t7030-verify-tag.sh | imported | - |
@@ -1230,6 +1234,8 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t9001-send-email.sh | imported | - |
 | t9002-column.sh | imported | - |
 | t9003-help-autocorrect.sh | imported | - |
+| t9210-scalar.sh | imported | `crontab` 1 |
+| t9211-scalar-clone.sh | imported | `crontab` 1 |
 | t9300-fast-import.sh | imported | `genrandom` 1, `ref-store resolve-ref` 1 |
 | t9301-fast-import-notes.sh | imported | - |
 | t9302-fast-import-unpack-limit.sh | imported | - |
@@ -1250,7 +1256,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | lib-bundle-uri-protocol.sh | 3 | `bundle-uri ls-remote` 4 |
 | lib-commit-graph.sh | 2 | `read-graph` 1 |
 | lib-git-daemon.sh | 8 | `env-helper` 1 |
-| lib-httpd.sh | 33 | `env-helper` 1 |
+| lib-httpd.sh | 35 | `env-helper` 1 |
 | lib-loose.sh | 3 | `sha1/sha256 (via $algo)` 1, `zlib` 1 |
 | lib-midx.sh | 8 | `read-midx` 2 |
 | lib-pack.sh | 4 | `sha1/sha256 (via $algo)` 1 |
