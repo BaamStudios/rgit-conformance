@@ -823,6 +823,8 @@ t5515/refs.main_config-explicit v2.56.1
 t5515/refs.main_config-glob v2.56.1
 t5515/refs.main_remote-explicit v2.56.1
 t5515/refs.main_remote-glob v2.56.1
+t7505/expected-rebase-i v2.56.1
+t7505/expected-rebase-p v2.56.1
 t7615/base.c v2.56.1
 t7615/ours.c v2.56.1
 t7615/theirs.c v2.56.1
