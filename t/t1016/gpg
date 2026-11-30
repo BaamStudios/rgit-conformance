@@ -1,0 +1,4 @@
+#!/bin/sh
+# rgit-conformance: copied unchanged from git v2.56.1, path t/t1016/gpg
+# (https://github.com/git/git/blob/v2.56.1/t/t1016/gpg). GPL-2.0, see LICENSE.
+exec gpg --faked-system-time '20230918T154812!' "$@"

@@ -227,7 +227,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | `bundle-uri parse-key-values` | 6 | 1 | - | - | C |  | bundle-uri parsing |
 | `bundle-uri ls-remote` | 0 | 0 | lib-bundle-uri-protocol.sh | - | C |  | bundle-uri parsing |
 | `cache-entry` | 2 | 1 | - | - | C |  | cache entry allocation limits of the index API (t1600) |
-| `chmtime` | 192 | 40 | - | M2 | A |  | file mtimes |
+| `chmtime` | 200 | 44 | - | M2 | A |  | file mtimes |
 | `config read_early_config` | 8 | 2 | - | M1 | C | #28 | config reader API (t1305, t1308, t1309) |
 | `config configset_get_value` | 6 | 1 | - | M1 | C | #28 | config reader API (t1305, t1308, t1309) |
 | `config get` | 5 | 1 | - | M1 | C | #28 | config reader API (t1305, t1308, t1309) |
@@ -238,28 +238,34 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | `config iterate` | 1 | 1 | - | M1 | C | #28 | config reader API (t1305, t1308, t1309) |
 | `crontab` | 7 | 3 | - | - | A |  | fake crontab |
 | `date getnanos` | 18 | 1 | - | - | C | #74 | date parsing/formatting (t0006) |
-| `date show:<format>` | 4 | 2 | - | M1 | C | #74 | date parsing/formatting (t0006) |
+| `date show:<format>` | 8 | 3 | - | M1 | C | #74 | date parsing/formatting (t0006) |
 | `date timestamp` | 4 | 2 | - | M1 | C | #74 | date parsing/formatting (t0006) |
 | `date approxidate` | 1 | 1 | - | M1 | C | #74 | date parsing/formatting (t0006) |
 | `date human` | 1 | 1 | - | M1 | C | #74 | date parsing/formatting (t0006) |
 | `date parse` | 1 | 1 | - | M1 | C | #74 | date parsing/formatting (t0006) |
 | `date relative` | 1 | 1 | - | M1 | C | #74 | date parsing/formatting (t0006) |
+| `delete-gpgsig` | 2 | 1 | - | - | ? |  | unclassified |
 | `delta` | 9 | 1 | - | M1 | C | #17 | delta application (t5303) |
+| `dir-iterator` | 8 | 1 | - | - | C |  | directory iterator |
 | `dump-cache-tree` | 3 | 2 | - | M2 | B |  | reads the index cache-tree extension |
 | `dump-fsmonitor` | 5 | 1 | - | - | B |  | reads the fsmonitor extension |
 | `dump-reftable` | 8 | 1 | - | - | B |  | reads reftable files |
 | `dump-split-index` | 26 | 2 | - | M2 | B |  | reads split index |
 | `dump-untracked-cache` | 38 | 2 | - | M2 | B |  | reads the untracked-cache extension |
-| `env-helper` | 14 | 2 | lib-git-daemon.sh, lib-httpd.sh | M1, M2 | A |  | reads an environment variable as bool/ulong |
-| `find-pack` | 27 | 1 | - | - | B |  | finds the pack that holds an object |
+| `env-helper` | 45 | 3 | lib-git-daemon.sh, lib-httpd.sh | M1, M2 | A |  | reads an environment variable as bool/ulong |
+| `example-tap` | 1 | 1 | - | - | ? |  | unclassified |
+| `find-pack` | 50 | 2 | - | - | B |  | finds the pack that holds an object |
 | `fsmonitor-client` | 9 | 1 | - | - | B |  | queries the fsmonitor daemon of the git under test over its IPC socket (t7527) |
-| `genrandom` | 72 | 32 | - | M1, M2 | A |  | deterministic pseudo-random bytes |
+| `genrandom` | 73 | 33 | - | M1, M2 | A |  | deterministic pseudo-random bytes |
 | `genzeros` | 19 | 11 | - | M1, M2 | A |  | zero bytes |
-| `getcwd` | 1 | 1 | - | M1 | A |  | prints the working directory |
+| `getcwd` | 4 | 2 | - | M1 | A |  | prints the working directory |
 | `hexdump` | 5 | 2 | lib-unicode-nfc-nfd.sh | - | A |  | hex dump of stdin |
+| `json-writer` | 16 | 1 | - | - | C |  | JSON writer used by trace2 |
+| `lazy-init-name-hash` | 1 | 1 | - | - | ? |  | unclassified |
+| `mergesort` | 1 | 1 | - | - | ? |  | unclassified |
 | `mktemp` | 2 | 1 | - | - | C |  | git's mktemp wrapper and its error messages (t0070); library internals, likely excluded for rgit |
 | `name-hash` | 1 | 1 | - | - | C |  | pack name hashes, versions 1 and 2 (t5310) |
-| `online-cpus` | 3 | 1 | - | - | A |  | expected value: number of CPUs that hook.jobs=-1 resolves to (t1800) |
+| `online-cpus` | 4 | 2 | - | - | A |  | expected value: number of CPUs that hook.jobs=-1 resolves to (t1800) |
 | `pack-deltas` | 1 | 1 | - | M2 | B |  | writes a crafted pack (fixture) that rgit must read |
 | `pack-mtimes` | 28 | 2 | - | - | B |  | reads .mtimes |
 | `parse-options` | 61 | 1 | - | M1 | C | #73 | option parser (t0040) |
@@ -268,9 +274,9 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | `parse-subcommand` | 22 | 1 | - | M1 | C | #73 | subcommand parser (t0040) |
 | `partial-clone` | 1 | 1 | - | - | C |  | object lookup with lazy fetch in a repository other than the main one (t0410) |
 | `path-utils file-size` | 35 | 11 | - | M1, M2 | A |  | file size |
-| `path-utils real_path` | 27 | 6 | - | M1, M2 | A |  | expected path for comparisons |
+| `path-utils real_path` | 27 | 6 | lib-verify-submodule-gitdir-path.sh | M1, M2 | A |  | expected path for comparisons |
+| `path-utils readlink` | 7 | 3 | - | M1 | A |  | symlink target |
 | `path-utils normalize_path_copy` | 6 | 2 | - | M2 | A |  | expected path for comparisons (t0007); t0060 itself would be C |
-| `path-utils readlink` | 5 | 2 | - | M1 | A |  | symlink target |
 | `path-utils absolute_path` | 4 | 2 | - | M1 | A |  | expected path for comparisons |
 | `path-utils prefix_path` | 4 | 1 | - | - | C |  | path functions (t0060) |
 | `path-utils print_path` | 3 | 1 | - | - | C |  | path functions (t0060) |
@@ -284,6 +290,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | `path-utils longest_ancestor_length` | 1 | 1 | - | - | C |  | path functions (t0060) |
 | `path-utils relative_path` | 1 | 1 | - | - | C |  | path functions (t0060) |
 | `path-utils strip_path_suffix` | 1 | 1 | - | - | C |  | path functions (t0060) |
+| `path-walk` | 33 | 1 | - | - | C |  | path-walk API |
 | `pcre2-config` | 1 | 1 | - | - | A |  | prerequisite probe of the PCRE2 library (t7812) |
 | `pkt-line pack` | 56 | 8 | - | M1, M2 | B |  | encodes request input; the git under test decodes it |
 | `pkt-line unpack` | 30 | 6 | - | M2 | B |  | decodes the output of the git under test |
@@ -296,34 +303,52 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | `read-cache` | 1 | 1 | - | - | B |  | reads the index |
 | `read-graph` | 9 | 2 | lib-commit-graph.sh | - | B |  | reads commit-graph |
 | `read-midx` | 33 | 6 | lib-bitmap.sh, lib-midx.sh | - | B |  | reads multi-pack-index |
-| `ref-store delete-refs` | 33 | 6 | - | M1, M2 | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
-| `ref-store for-each-reflog-ent` | 30 | 8 | - | M1, M2 | C | #30 | reflog reader |
+| `ref-store delete-refs` | 34 | 7 | - | M1, M2 | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
+| `ref-store for-each-reflog-ent` | 31 | 9 | - | M1, M2 | C | #30 | reflog reader |
 | `ref-store update-ref` | 25 | 9 | - | M1, M2 | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
-| `ref-store create-symref` | 16 | 5 | - | M1 | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
-| `ref-store reflog-exists` | 9 | 3 | - | M1, M2 | C | #30 | reflog reader |
-| `ref-store for-each-reflog` | 6 | 4 | - | M1 | C | #30 | reflog reader |
-| `ref-store delete-reflog` | 5 | 3 | - | M1, M2 | C | #30 | reflog writer |
-| `ref-store for-each-ref` | 4 | 2 | - | M1 | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
-| `ref-store create-reflog` | 3 | 3 | - | M1, M2 | C | #30 | reflog writer |
-| `ref-store for-each-reflog-ent-reverse` | 2 | 2 | - | M1 | C | #30 | reflog reader |
-| `ref-store resolve-ref` | 2 | 2 | - | M1 | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
+| `ref-store create-symref` | 19 | 7 | - | M1 | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
+| `ref-store reflog-exists` | 10 | 4 | - | M1, M2 | C | #30 | reflog reader |
+| `ref-store for-each-reflog` | 7 | 5 | - | M1 | C | #30 | reflog reader |
+| `ref-store resolve-ref` | 7 | 4 | - | M1 | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
+| `ref-store delete-reflog` | 6 | 4 | - | M1, M2 | C | #30 | reflog writer |
+| `ref-store for-each-ref` | 6 | 3 | - | M1 | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
+| `ref-store create-reflog` | 4 | 4 | - | M1, M2 | C | #30 | reflog writer |
+| `ref-store for-each-reflog-ent-reverse` | 3 | 3 | - | M1 | C | #30 | reflog reader |
+| `ref-store rename-ref` | 2 | 2 | - | M1 | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
+| `ref-store verify-ref` | 2 | 2 | - | M1 | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
 | `ref-store delete-ref` | 1 | 1 | - | M1 | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
-| `ref-store rename-ref` | 1 | 1 | - | M1 | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
-| `ref-store verify-ref` | 1 | 1 | - | M1 | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
+| `ref-store for-each-ref--exclude` | 1 | 1 | - | - | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
+| `ref-store pack-refs` | 1 | 1 | - | - | C | #29 | ref backend API (t1405, t1430, t0600, t1400, t3800); reflog actions #30 |
 | `regex` | 5 | 4 | - | - | A |  | prerequisite probe of the platform regex/locale (t4210, t7810, t7812); `--bug` in t0070 checks the reference build's regex compat |
 | `repository` | 4 | 1 | - | - | C |  | repository API: commit and tree lookup through the commit-graph (t5318) |
 | `revision-walking` | 2 | 2 | - | - | C |  | revision walk API: run-twice (t0062), line-log-peek (t4211) |
 | `rot13-filter` | 19 | 3 | - | - | A |  | clean/smudge filter process |
+| `run-command run-command` | 7 | 1 | - | - | C |  | child process handling |
+| `run-command` | 6 | 1 | - | - | C |  | child process handling |
+| `run-command run-command-parallel` | 3 | 1 | - | - | C |  | child process handling |
+| `run-command start-command-ENOENT` | 2 | 1 | - | - | C |  | child process handling |
+| `run-command inherited-handle` | 1 | 1 | - | - | C |  | child process handling |
+| `run-command run-command-abort` | 1 | 1 | - | - | C |  | child process handling |
+| `run-command run-command-no-jobs` | 1 | 1 | - | - | C |  | child process handling |
+| `run-command run-command-stdin` | 1 | 1 | - | - | C |  | child process handling |
 | `scrap-cache-tree` | 4 | 1 | - | M2 | B |  | rewrites the index without cache-tree; rgit must read the result |
 | `serve-v2` | 45 | 3 | - | M1, M2 | C | #68 | protocol v2 server (t5701, t5702, t5703); substitute runs `git upload-pack` of the git under test |
 | `sha1` | 1 | 1 | - | M1 | C | #11 | collision-detecting SHA-1 (t0013) |
 | `sha1-is-sha1dc` | 1 | 1 | - | M1 | C | #11 | prerequisite: SHA-1 is collision detecting |
 | `sha1/sha256 (via $algo)` | 0 | 0 | lib-loose.sh, lib-pack.sh | - | A |  | hash of stdin, used by lib-loose.sh/lib-pack.sh to craft objects |
 | `sigchain` | 3 | 2 | - | M1 | C | #98 | signal handler chain (t0005); library internals, likely excluded for rgit |
+| `simple-ipc send` | 5 | 1 | - | - | C |  | IPC used by fsmonitor |
+| `simple-ipc is-active` | 3 | 1 | - | - | C |  | IPC used by fsmonitor |
+| `simple-ipc stop-daemon` | 2 | 1 | - | - | C |  | IPC used by fsmonitor |
+| `simple-ipc SUPPORTS_SIMPLE_IPC` | 1 | 1 | - | - | C |  | IPC used by fsmonitor |
+| `simple-ipc multiple` | 1 | 1 | - | - | C |  | IPC used by fsmonitor |
+| `simple-ipc run-daemon` | 1 | 1 | - | - | C |  | IPC used by fsmonitor |
+| `simple-ipc sendbytes` | 1 | 1 | - | - | C |  | IPC used by fsmonitor |
+| `simple-ipc start-daemon` | 1 | 1 | - | - | C |  | IPC used by fsmonitor |
 | `submodule is-active` | 17 | 1 | - | - | C |  | submodule activity rules (t7413) |
-| `submodule config-list` | 6 | 1 | - | - | C |  | .gitmodules config reader (t7411) |
+| `submodule config-list` | 7 | 2 | - | - | C |  | .gitmodules config reader (t7411) |
+| `submodule config-set` | 4 | 2 | - | - | C |  | .gitmodules config writer (t7411) |
 | `submodule config-writeable` | 4 | 1 | - | - | C |  | whether .gitmodules may be written (t7411) |
-| `submodule config-set` | 3 | 1 | - | - | C |  | .gitmodules config writer (t7411) |
 | `submodule check-name` | 1 | 1 | - | - | C |  | submodule name validation (t7450) |
 | `submodule check-url` | 1 | 1 | - | - | C |  | submodule URL validation (t7450) |
 | `submodule config-unset` | 1 | 1 | - | - | C |  | .gitmodules config writer (t7411) |
@@ -378,7 +403,9 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t0012-help.sh | M1 #73 | - |
 | t0013-sha1dc.sh | M1 #6, M1 #11 | `sha1` 1, `sha1-is-sha1dc` 1 |
 | t0014-alias.sh | imported | - |
+| t0017-env-helper.sh | imported | `env-helper` 31 |
 | t0018-advice.sh | M2 #178 | `advise` 3 |
+| t0019-json-writer.sh | imported | `json-writer` 16 |
 | t0020-crlf.sh | imported | - |
 | t0021-conversion.sh | imported | `genrandom` 2, `path-utils file-size` 16, `rot13-filter` 17 |
 | t0022-crlf-rename.sh | imported | - |
@@ -388,26 +415,41 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t0026-eol-config.sh | imported | - |
 | t0027-auto-crlf.sh | imported | - |
 | t0028-working-tree-encoding.sh | imported | - |
+| t0029-core-unsetenvvars.sh | imported | - |
 | t0030-stripspace.sh | imported | - |
 | t0031-lockfile-pid.sh | M1 #98 | - |
 | t0033-safe-directory.sh | M1 #26 | - |
 | t0034-root-safe-directory.sh | M1 #26 | - |
 | t0035-safe-bare-repository.sh | M1 #26 | - |
 | t0040-parse-options.sh | M1 #6, M1 #73 | `parse-options` 61, `parse-options-flags` 7, `parse-subcommand` 22 |
+| t0041-usage.sh | imported | - |
 | t0050-filesystem.sh | imported | - |
+| t0051-windows-named-pipe.sh | imported | - |
+| t0052-simple-ipc.sh | imported | `simple-ipc SUPPORTS_SIMPLE_IPC` 1, `simple-ipc is-active` 3, `simple-ipc multiple` 1, `simple-ipc run-daemon` 1, `simple-ipc send` 5, `simple-ipc sendbytes` 1, `simple-ipc start-daemon` 1, `simple-ipc stop-daemon` 2 |
 | t0055-beyond-symlinks.sh | M2 #39 | - |
 | t0056-git-C.sh | M1 #73 | - |
 | t0060-path-utils.sh | imported | `path-utils absolute_path` 2, `path-utils basename` 1, `path-utils dirname` 1, `path-utils is_dotgitattributes` 1, `path-utils is_dotgitignore` 1, `path-utils is_dotgitmodules` 1, `path-utils is_dotmailmap` 1, `path-utils is_valid_path` 1, `path-utils longest_ancestor_length` 1, `path-utils normalize_path_copy` 2, `path-utils prefix_path` 4, `path-utils print_path` 3, `path-utils real_path` 15, `path-utils relative_path` 1, `path-utils strip_path_suffix` 1, `submodule resolve-relative-url` 1 |
+| t0061-run-command.sh | imported | `run-command` 6, `run-command inherited-handle` 1, `run-command run-command` 7, `run-command run-command-abort` 1, `run-command run-command-no-jobs` 1, `run-command run-command-parallel` 3, `run-command run-command-stdin` 1, `run-command start-command-ENOENT` 2 |
 | t0062-revision-walking.sh | imported | `revision-walking` 1 |
+| t0066-dir-iterator.sh | imported | `dir-iterator` 8 |
 | t0067-parse_pathspec_file.sh | M2 #106 | `parse-pathspec-file` 8 |
 | t0068-for-each-repo.sh | imported | - |
 | t0070-fundamental.sh | imported | `mktemp` 2, `pkt-line receive-sideband` 3, `pkt-line send-split-sideband` 5, `pkt-line unpack-sideband` 4, `regex` 1 |
+| t0071-sort.sh | imported | `mergesort` 1 |
+| t0080-unit-test-output.sh | imported | `example-tap` 1 |
+| t0081-find-pack.sh | imported | `find-pack` 23 |
 | t0090-cache-tree.sh | M2 #79, M2 #123 | `dump-cache-tree` 2, `dump-split-index` 2, `scrap-cache-tree` 4 |
 | t0091-bugreport.sh | imported | - |
 | t0092-diagnose.sh | imported | - |
+| t0093-verify-cache-df-gap.sh | imported | - |
 | t0095-bloom.sh | imported | `bloom` 11 |
 | t0100-previous.sh | M2 #30 | - |
 | t0101-at-syntax.sh | imported | - |
+| t0200-gettext-basic.sh | imported | - |
+| t0201-gettext-fallbacks.sh | imported | - |
+| t0202-gettext-perl.sh | imported | - |
+| t0203-gettext-setlocale-sanity.sh | imported | - |
+| t0204-gettext-reencode-sanity.sh | imported | - |
 | t0210-trace2-normal.sh | imported | `trace2 001return` 5, `trace2 002exit` 2, `trace2 003error` 1, `trace2 007bug` 1, `trace2 008bug` 1, `trace2 009bug_BUG` 1, `trace2 010bug_BUG` 1 |
 | t0211-trace2-perf.sh | imported | `trace2 001return` 5, `trace2 003error` 1, `trace2 004child` 3, `trace2 100timer` 1, `trace2 101timer` 1, `trace2 200counter` 1, `trace2 201counter` 1 |
 | t0212-trace2-event.sh | imported | `trace2 001return` 3, `trace2 003error` 2, `trace2 004child` 1, `trace2 006data` 1, `trace2 300redact_start` 1, `trace2 301redact_child_start` 1, `trace2 302redact_exec` 1, `trace2 303redact_def_param` 1 |
@@ -425,6 +467,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t0602-reffiles-fsck.sh | imported | - |
 | t0610-reftable-basics.sh | imported | `ref-store create-reflog` 1, `ref-store delete-reflog` 1, `ref-store delete-refs` 1, `ref-store for-each-ref` 2, `ref-store for-each-reflog-ent-reverse` 1, `ref-store reflog-exists` 5, `ref-store update-ref` 4, `truncate` 1 |
 | t0611-reftable-httpd.sh | imported | - |
+| t0612-reftable-jgit-compatibility.sh | imported | - |
 | t0613-reftable-write-options.sh | imported | `dump-reftable` 8, `genzeros` 1 |
 | t0614-reftable-fsck.sh | imported | - |
 | t1000-read-tree-m-3way.sh | imported | - |
@@ -443,7 +486,10 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t1013-read-tree-submodule.sh | imported | - |
 | t1014-read-tree-confusing.sh | M2 #107 | - |
 | t1015-read-index-unmerged.sh | imported | - |
+| t1016-compatObjectFormat.sh | imported | `delete-gpgsig` 2 |
 | t1017-cat-file-remote-object-info.sh | M1 #15 | - |
+| t1020-subdirectory.sh | imported | - |
+| t1022-read-tree-partial-clone.sh | imported | - |
 | t1050-large.sh | imported | `genrandom` 3, `path-utils file-size` 1 |
 | t1051-large-conversion.sh | imported | `genzeros` 2, `path-utils file-size` 3 |
 | t1060-object-corruption.sh | M1 #14 | - |
@@ -455,6 +501,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t1301-shared-repo.sh | M1 #27 | - |
 | t1302-repo-version.sh | M1 #33 | - |
 | t1303-wacky-config.sh | M1 #28, M1 #99 | - |
+| t1304-default-acl.sh | imported | - |
 | t1305-config-include.sh | M1 #28 | `config read_early_config` 2 |
 | t1306-xdg-files.sh | M1 #28 | - |
 | t1307-config-blob.sh | M1 #28 | - |
@@ -469,6 +516,8 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t1403-show-ref.sh | M1 #29 | - |
 | t1404-update-ref-errors.sh | M1 #29 | - |
 | t1405-main-ref-store.sh | M1 #29 | `ref-store create-reflog` 1, `ref-store create-symref` 1, `ref-store delete-ref` 1, `ref-store delete-reflog` 1, `ref-store delete-refs` 1, `ref-store for-each-ref` 2, `ref-store for-each-reflog` 1, `ref-store for-each-reflog-ent` 1, `ref-store for-each-reflog-ent-reverse` 1, `ref-store reflog-exists` 1, `ref-store rename-ref` 1, `ref-store resolve-ref` 1, `ref-store update-ref` 1, `ref-store verify-ref` 1 |
+| t1406-submodule-ref-store.sh | imported | `ref-store create-reflog` 1, `ref-store create-symref` 1, `ref-store delete-reflog` 1, `ref-store delete-refs` 1, `ref-store for-each-ref` 2, `ref-store for-each-reflog` 1, `ref-store for-each-reflog-ent` 1, `ref-store for-each-reflog-ent-reverse` 1, `ref-store pack-refs` 1, `ref-store reflog-exists` 1, `ref-store rename-ref` 1, `ref-store resolve-ref` 1, `ref-store verify-ref` 1 |
+| t1407-worktree-ref-store.sh | imported | `ref-store create-symref` 2, `ref-store resolve-ref` 4 |
 | t1408-packed-refs.sh | M1 #29 | - |
 | t1409-avoid-packing-refs.sh | imported | - |
 | t1410-reflog.sh | M2 #30 | `ref-store create-reflog` 1, `ref-store for-each-reflog-ent` 4, `ref-store reflog-exists` 3, `ref-store update-ref` 1 |
@@ -480,6 +529,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t1416-ref-transaction-hooks.sh | imported | - |
 | t1417-reflog-updateref.sh | imported | - |
 | t1418-reflog-exists.sh | M2 #30 | - |
+| t1419-exclude-refs.sh | imported | `ref-store for-each-ref--exclude` 1 |
 | t1420-lost-found.sh | imported | - |
 | t1421-reflog-write.sh | imported | `ref-store for-each-reflog-ent` 1 |
 | t1422-show-ref-exists.sh | M1 #29 | - |
@@ -547,6 +597,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t2026-checkout-pathspec-file.sh | imported | - |
 | t2027-checkout-track.sh | M2 #42 | - |
 | t2030-unresolve-info.sh | imported | - |
+| t2050-git-dir-relative.sh | imported | - |
 | t2060-switch.sh | M2 #42 | - |
 | t2070-restore.sh | imported | - |
 | t2071-restore-patch.sh | imported | - |
@@ -559,6 +610,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t2102-update-index-symlinks.sh | M2 #39 | - |
 | t2103-update-index-ignore-missing.sh | M2 #39 | - |
 | t2104-update-index-skip-worktree.sh | M2 #39 | - |
+| t2105-update-index-gitfile.sh | imported | - |
 | t2106-update-index-assume-unchanged.sh | M2 #36 | - |
 | t2107-update-index-basic.sh | M2 #39 | - |
 | t2108-update-index-refresh-racy.sh | M2 #36 | `chmtime` 8 |
@@ -567,7 +619,10 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t2202-add-addremove.sh | M2 #41 | - |
 | t2203-add-intent.sh | M2 #41 | - |
 | t2204-add-ignored.sh | M2 #41 | - |
+| t2205-add-worktree-config.sh | imported | - |
 | t2206-add-submodule-ignored.sh | imported | - |
+| t2207-add-resolved.sh | imported | - |
+| t2300-cd-to-toplevel.sh | imported | - |
 | t2400-worktree-add.sh | imported | - |
 | t2401-worktree-prune.sh | imported | - |
 | t2402-worktree-list.sh | imported | `ref-store create-symref` 1 |
@@ -577,6 +632,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t2406-worktree-repair.sh | imported | - |
 | t2407-worktree-heads.sh | imported | - |
 | t2500-untracked-overwriting.sh | M2 #42 | - |
+| t2501-cwd-empty.sh | imported | `getcwd` 3 |
 | t3000-ls-files-others.sh | M2 #37 | - |
 | t3001-ls-files-others-exclude.sh | M2 #37 | - |
 | t3002-ls-files-dashpath.sh | M2 #39 | - |
@@ -585,6 +641,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t3005-ls-files-relative.sh | M2 #39 | - |
 | t3006-ls-files-long.sh | M2 #39 | - |
 | t3007-ls-files-recurse-submodules.sh | imported | - |
+| t3008-ls-files-lazy-init-name-hash.sh | imported | `lazy-init-name-hash` 1, `online-cpus` 1 |
 | t3009-ls-files-others-nonsubmodule.sh | M2 #37 | - |
 | t3010-ls-files-killed-modified.sh | M2 #39 | - |
 | t3011-common-prefixes-and-directory-traversal.sh | M2 #37 | - |
@@ -592,6 +649,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t3013-ls-files-format.sh | M2 #39 | - |
 | t3020-ls-files-error-unmatch.sh | M2 #39 | - |
 | t3040-subprojects-basic.sh | imported | - |
+| t3050-subprojects-fetch.sh | imported | - |
 | t3060-ls-files-with-tree.sh | M2 #39 | - |
 | t3070-wildmatch.sh | M2 #106 | `wildmatch` 3 |
 | t3100-ls-tree-restrict.sh | M1 #88 | - |
@@ -609,7 +667,9 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t3206-range-diff.sh | imported | - |
 | t3207-branch-submodule.sh | imported | - |
 | t3211-peel-ref.sh | M1 #29 | - |
+| t3300-funny-names.sh | imported | - |
 | t3301-notes.sh | imported | - |
+| t3302-notes-index-expensive.sh | imported | - |
 | t3303-notes-subtrees.sh | imported | - |
 | t3304-notes-mixed.sh | imported | - |
 | t3305-notes-fanout.sh | imported | - |
@@ -653,6 +713,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t3432-rebase-fast-forward.sh | imported | - |
 | t3433-rebase-across-mode-change.sh | imported | - |
 | t3434-rebase-i18n.sh | imported | - |
+| t3435-rebase-gpg-sign.sh | imported | - |
 | t3436-rebase-more-options.sh | imported | - |
 | t3437-rebase-fixup-options.sh | imported | - |
 | t3438-rebase-broken-files.sh | imported | - |
@@ -699,6 +760,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t3908-stash-in-worktree.sh | imported | - |
 | t3909-stash-pathspec-file.sh | imported | - |
 | t3910-mac-os-precompose.sh | imported | - |
+| t3920-crlf-messages.sh | imported | - |
 | t4000-diff-format.sh | M2 #144 | - |
 | t4001-diff-rename.sh | imported | - |
 | t4002-diff-basic.sh | M2 #144 | - |
@@ -808,6 +870,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t4131-apply-fake-ancestor.sh | imported | - |
 | t4132-apply-removal.sh | imported | - |
 | t4133-apply-filenames.sh | imported | - |
+| t4134-apply-submodule.sh | imported | - |
 | t4135-apply-weird-filenames.sh | imported | - |
 | t4136-apply-check.sh | imported | - |
 | t4137-apply-submodule.sh | imported | - |
@@ -831,6 +894,8 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t4209-log-pickaxe.sh | imported | - |
 | t4210-log-i18n.sh | imported | `regex` 1 |
 | t4211-line-log.sh | imported | `revision-walking` 1 |
+| t4212-log-corrupt.sh | imported | - |
+| t4213-log-tabexpand.sh | imported | - |
 | t4214-log-graph-octopus.sh | imported | - |
 | t4215-log-skewed-merges.sh | imported | - |
 | t4216-log-bloom.sh | imported | `read-graph` 4 |
@@ -884,6 +949,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t5327-multi-pack-bitmaps-rev.sh | imported | - |
 | t5328-commit-graph-64bit-time.sh | imported | - |
 | t5329-pack-objects-cruft.sh | imported | `chmtime` 23, `genrandom` 2, `pack-mtimes` 14 |
+| t5330-no-lazy-fetch-with-commit-graph.sh | imported | - |
 | t5331-pack-objects-stdin.sh | imported | - |
 | t5332-multi-pack-reuse.sh | imported | - |
 | t5333-pseudo-merge-bitmaps.sh | imported | `bitmap dump-pseudo-merge-commits` 3, `bitmap dump-pseudo-merge-objects` 1, `bitmap dump-pseudo-merges` 3, `bitmap list-commits` 2, `bitmap write` 6 |
@@ -892,10 +958,12 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t5351-unpack-large-objects.sh | imported | `genrandom` 2 |
 | t5400-send-pack.sh | imported | `chmtime` 1 |
 | t5401-update-hooks.sh | imported | - |
+| t5402-post-merge-hook.sh | imported | - |
 | t5403-post-checkout-hook.sh | imported | - |
 | t5404-tracking-branches.sh | M2 #65 | - |
 | t5405-send-pack-rewind.sh | imported | - |
 | t5406-remote-rejects.sh | M2 #65 | - |
+| t5407-post-rewrite-hook.sh | imported | - |
 | t5408-send-pack-stdin.sh | imported | - |
 | t5409-colorize-remote-messages.sh | imported | - |
 | t5410-receive-pack.sh | imported | `pkt-line unpack` 1 |
@@ -965,9 +1033,11 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t5564-http-proxy.sh | imported | - |
 | t5565-push-multiple.sh | imported | - |
 | t5566-push-group.sh | imported | - |
+| t5567-one-time-script.sh | imported | - |
 | t5570-git-daemon.sh | imported | `pkt-line pack-raw-stdin` 1, `pkt-line unpack` 1 |
 | t5571-pre-push-hook.sh | imported | - |
 | t5572-pull-submodule.sh | imported | - |
+| t5573-pull-verify-signatures.sh | imported | - |
 | t5574-fetch-output.sh | M2 #62 | `path-utils real_path` 4 |
 | t5580-unc-paths.sh | imported | - |
 | t5581-http-curl-verbose.sh | M2 #162 | - |
@@ -1015,6 +1085,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t5813-proto-disable-ssh.sh | imported | - |
 | t5814-proto-disable-ext.sh | imported | - |
 | t5815-submodule-protos.sh | imported | - |
+| t5900-repo-selection.sh | imported | - |
 | t6000-rev-list-misc.sh | M1 #78 | - |
 | t6001-rev-list-graft.sh | imported | - |
 | t6002-rev-list-bisect.sh | imported | - |
@@ -1023,6 +1094,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t6005-rev-list-count.sh | M1 #78 | - |
 | t6006-rev-list-format.sh | imported | - |
 | t6007-rev-list-cherry-pick-file.sh | imported | - |
+| t6008-rev-list-submodule.sh | imported | - |
 | t6009-rev-list-parent.sh | M1 #78 | - |
 | t6010-merge-base.sh | M2 #50 | - |
 | t6011-rev-list-with-bad-commit.sh | imported | - |
@@ -1045,6 +1117,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t6100-rev-list-in-order.sh | imported | - |
 | t6101-rev-parse-parents.sh | M1 #32 | - |
 | t6102-rev-list-unexpected-objects.sh | imported | - |
+| t6110-rev-list-sparse.sh | imported | - |
 | t6111-rev-list-treesame.sh | imported | - |
 | t6112-rev-list-filters-objects.sh | imported | - |
 | t6113-rev-list-bitmap-filters.sh | imported | - |
@@ -1082,6 +1155,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t6417-merge-ours-theirs.sh | imported | - |
 | t6418-merge-text-auto.sh | imported | - |
 | t6419-merge-ignorecase.sh | imported | - |
+| t6421-merge-partial-clone.sh | imported | - |
 | t6422-merge-rename-corner-cases.sh | imported | - |
 | t6423-merge-rename-directories.sh | imported | - |
 | t6424-merge-unrelated-index-changes.sh | imported | `chmtime` 1 |
@@ -1091,6 +1165,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t6428-merge-conflicts-sparse.sh | imported | - |
 | t6429-merge-sequence-rename-caching.sh | imported | - |
 | t6430-merge-recursive.sh | imported | - |
+| t6431-merge-criscross.sh | imported | - |
 | t6432-merge-recursive-space-options.sh | imported | - |
 | t6433-merge-toplevel.sh | imported | - |
 | t6434-merge-recursive-rename-options.sh | imported | - |
@@ -1102,6 +1177,8 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t6500-gc.sh | imported | `chmtime` 1, `path-utils file-size` 1 |
 | t6501-freshen-objects.sh | imported | `chmtime` 2 |
 | t6600-test-reach.sh | M2 #50 | `reach` 1 |
+| t6601-path-walk.sh | imported | `path-walk` 33 |
+| t6700-tree-depth.sh | imported | - |
 | t7001-mv.sh | M2 #41 | - |
 | t7002-mv-sparse-checkout.sh | imported | - |
 | t7003-filter-branch.sh | imported | - |
@@ -1110,6 +1187,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t7006-pager.sh | imported | `genzeros` 1, `sigchain` 1 |
 | t7007-show.sh | imported | - |
 | t7008-filter-branch-null-sha1.sh | imported | - |
+| t7010-setup.sh | imported | - |
 | t7011-skip-worktree-reading.sh | imported | - |
 | t7012-skip-worktree-writing.sh | imported | - |
 | t7030-verify-tag.sh | imported | - |
@@ -1147,12 +1225,14 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t7414-submodule-mistakes.sh | imported | - |
 | t7416-submodule-dash-url.sh | imported | - |
 | t7417-submodule-path-url.sh | imported | - |
+| t7418-submodule-sparse-gitmodules.sh | imported | `submodule config-list` 1, `submodule config-set` 1 |
 | t7419-submodule-set-branch.sh | imported | - |
 | t7420-submodule-set-url.sh | imported | - |
 | t7421-submodule-summary-add.sh | imported | - |
 | t7422-submodule-output.sh | imported | - |
 | t7423-submodule-symlinks.sh | imported | - |
 | t7424-submodule-mixed-ref-formats.sh | imported | - |
+| t7425-submodule-gitdir-path-extension.sh | imported | - |
 | t7426-submodule-get-default-remote.sh | imported | - |
 | t7450-bad-git-dotfiles.sh | imported | `submodule check-name` 1, `submodule check-url` 1 |
 | t7500-commit-template-squash-signoff.sh | imported | - |
@@ -1234,6 +1314,76 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t9001-send-email.sh | imported | - |
 | t9002-column.sh | imported | - |
 | t9003-help-autocorrect.sh | imported | - |
+| t9100-git-svn-basic.sh | imported | `chmtime` 2 |
+| t9101-git-svn-props.sh | imported | - |
+| t9102-git-svn-deep-rmdir.sh | imported | - |
+| t9103-git-svn-tracked-directory-removed.sh | imported | - |
+| t9104-git-svn-follow-parent.sh | imported | - |
+| t9105-git-svn-commit-diff.sh | imported | - |
+| t9106-git-svn-commit-diff-clobber.sh | imported | - |
+| t9107-git-svn-migrate.sh | imported | - |
+| t9108-git-svn-glob.sh | imported | - |
+| t9109-git-svn-multi-glob.sh | imported | - |
+| t9110-git-svn-use-svm-props.sh | imported | - |
+| t9111-git-svn-use-svnsync-props.sh | imported | - |
+| t9112-git-svn-md5less-file.sh | imported | - |
+| t9113-git-svn-dcommit-new-file.sh | imported | - |
+| t9114-git-svn-dcommit-merge.sh | imported | - |
+| t9115-git-svn-dcommit-funky-renames.sh | imported | - |
+| t9116-git-svn-log.sh | imported | - |
+| t9117-git-svn-init-clone.sh | imported | - |
+| t9118-git-svn-funky-branch-names.sh | imported | - |
+| t9119-git-svn-info.sh | imported | - |
+| t9120-git-svn-clone-with-percent-escapes.sh | imported | - |
+| t9121-git-svn-fetch-renamed-dir.sh | imported | - |
+| t9122-git-svn-author.sh | imported | - |
+| t9123-git-svn-rebuild-with-rewriteroot.sh | imported | - |
+| t9124-git-svn-dcommit-auto-props.sh | imported | - |
+| t9125-git-svn-multi-glob-branch-names.sh | imported | - |
+| t9126-git-svn-follow-deleted-readded-directory.sh | imported | - |
+| t9127-git-svn-partial-rebuild.sh | imported | - |
+| t9128-git-svn-cmd-branch.sh | imported | - |
+| t9129-git-svn-i18n-commitencoding.sh | imported | - |
+| t9130-git-svn-authors-file.sh | imported | - |
+| t9131-git-svn-empty-symlink.sh | imported | - |
+| t9132-git-svn-broken-symlink.sh | imported | - |
+| t9133-git-svn-nested-git-repo.sh | imported | - |
+| t9134-git-svn-ignore-paths.sh | imported | - |
+| t9135-git-svn-moved-branch-empty-file.sh | imported | - |
+| t9136-git-svn-recreated-branch-empty-file.sh | imported | - |
+| t9137-git-svn-dcommit-clobber-series.sh | imported | - |
+| t9138-git-svn-authors-prog.sh | imported | - |
+| t9139-git-svn-non-utf8-commitencoding.sh | imported | - |
+| t9140-git-svn-reset.sh | imported | - |
+| t9141-git-svn-multiple-branches.sh | imported | - |
+| t9142-git-svn-shallow-clone.sh | imported | - |
+| t9143-git-svn-gc.sh | imported | - |
+| t9144-git-svn-old-rev_map.sh | imported | - |
+| t9145-git-svn-master-branch.sh | imported | - |
+| t9146-git-svn-empty-dirs.sh | imported | - |
+| t9147-git-svn-include-paths.sh | imported | - |
+| t9148-git-svn-propset.sh | imported | - |
+| t9150-svk-mergetickets.sh | imported | - |
+| t9151-svn-mergeinfo.sh | imported | - |
+| t9152-svn-empty-dirs-after-gc.sh | imported | - |
+| t9153-git-svn-rewrite-uuid.sh | imported | - |
+| t9154-git-svn-fancy-glob.sh | imported | - |
+| t9155-git-svn-fetch-deleted-tag.sh | imported | - |
+| t9156-git-svn-fetch-deleted-tag-2.sh | imported | - |
+| t9157-git-svn-fetch-merge.sh | imported | - |
+| t9158-git-svn-mergeinfo.sh | imported | - |
+| t9159-git-svn-no-parent-mergeinfo.sh | imported | - |
+| t9160-git-svn-preserve-empty-dirs.sh | imported | - |
+| t9161-git-svn-mergeinfo-push.sh | imported | - |
+| t9162-git-svn-dcommit-interactive.sh | imported | - |
+| t9163-git-svn-reset-clears-caches.sh | imported | - |
+| t9164-git-svn-dcommit-concurrent.sh | imported | - |
+| t9165-git-svn-fetch-merge-branch-of-branch.sh | imported | - |
+| t9166-git-svn-fetch-merge-branch-of-branch2.sh | imported | - |
+| t9167-git-svn-cmd-branch-subproject.sh | imported | - |
+| t9168-git-svn-partially-globbed-names.sh | imported | - |
+| t9169-git-svn-dcommit-crlf.sh | imported | - |
+| t9200-git-cvsexportcommit.sh | imported | - |
 | t9210-scalar.sh | imported | `crontab` 1 |
 | t9211-scalar-clone.sh | imported | `crontab` 1 |
 | t9300-fast-import.sh | imported | `genrandom` 1, `ref-store resolve-ref` 1 |
@@ -1245,7 +1395,59 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | t9306-fast-import-signed-tags.sh | imported | - |
 | t9350-fast-export.sh | imported | - |
 | t9351-fast-export-anonymize.sh | imported | - |
+| t9400-git-cvsserver-server.sh | imported | - |
+| t9401-git-cvsserver-crlf.sh | imported | - |
+| t9402-git-cvsserver-refs.sh | imported | - |
+| t9500-gitweb-standalone-no-errors.sh | imported | - |
+| t9501-gitweb-standalone-http-status.sh | imported | - |
+| t9502-gitweb-standalone-parse-output.sh | imported | - |
+| t9600-cvsimport.sh | imported | - |
+| t9601-cvsimport-vendor-branch.sh | imported | - |
+| t9602-cvsimport-branches-tags.sh | imported | - |
+| t9603-cvsimport-patchsets.sh | imported | - |
+| t9604-cvsimport-timestamps.sh | imported | `date show:<format>` 4 |
+| t9700-perl-git.sh | imported | - |
+| t9800-git-p4-basic.sh | imported | - |
+| t9801-git-p4-branch.sh | imported | - |
+| t9802-git-p4-filetype.sh | imported | `genrandom` 1, `path-utils readlink` 2 |
+| t9803-git-p4-shell-metachars.sh | imported | `chmtime` 2 |
+| t9804-git-p4-label.sh | imported | - |
+| t9805-git-p4-skip-submit-edit.sh | imported | - |
+| t9806-git-p4-options.sh | imported | - |
+| t9807-git-p4-submit.sh | imported | - |
+| t9808-git-p4-chdir.sh | imported | - |
+| t9809-git-p4-client-view.sh | imported | - |
+| t9810-git-p4-rcs.sh | imported | - |
+| t9811-git-p4-label-import.sh | imported | - |
+| t9812-git-p4-wildcards.sh | imported | - |
+| t9813-git-p4-preserve-users.sh | imported | `chmtime` 3 |
+| t9814-git-p4-rename.sh | imported | - |
+| t9815-git-p4-submit-fail.sh | imported | - |
+| t9816-git-p4-locked.sh | imported | - |
+| t9817-git-p4-exclude.sh | imported | - |
+| t9818-git-p4-block.sh | imported | - |
+| t9819-git-p4-case-folding.sh | imported | - |
+| t9820-git-p4-editor-handling.sh | imported | `chmtime` 1 |
+| t9821-git-p4-path-variations.sh | imported | - |
+| t9822-git-p4-path-encoding.sh | imported | - |
+| t9823-git-p4-mock-lfs.sh | imported | - |
+| t9824-git-p4-git-lfs.sh | imported | - |
+| t9825-git-p4-handle-utf16-without-bom.sh | imported | - |
+| t9826-git-p4-keep-empty-commits.sh | imported | - |
+| t9827-git-p4-change-filetype.sh | imported | - |
+| t9828-git-p4-map-user.sh | imported | - |
+| t9829-git-p4-jobs.sh | imported | - |
+| t9830-git-p4-symlink-dir.sh | imported | - |
+| t9831-git-p4-triggers.sh | imported | - |
+| t9832-unshelve.sh | imported | - |
+| t9833-errors.sh | imported | - |
+| t9834-git-p4-file-dir-bug.sh | imported | - |
+| t9835-git-p4-metadata-encoding-python2.sh | imported | - |
+| t9836-git-p4-metadata-encoding-python3.sh | imported | - |
 | t9850-shell.sh | imported | `genzeros` 1 |
+| t9901-git-web--browse.sh | imported | - |
+| t9902-completion.sh | imported | - |
+| t9903-bash-prompt.sh | imported | - |
 | t9904-url-parse.sh | imported | - |
 
 ### Sourced libraries
@@ -1261,6 +1463,7 @@ variables such as `RUN="test-tool ref-store main"`. Calls inside sourced
 | lib-midx.sh | 8 | `read-midx` 2 |
 | lib-pack.sh | 4 | `sha1/sha256 (via $algo)` 1 |
 | lib-unicode-nfc-nfd.sh | 1 | `hexdump` 4 |
+| lib-verify-submodule-gitdir-path.sh | 1 | `path-utils real_path` 2 |
 
 ### Framework
 
