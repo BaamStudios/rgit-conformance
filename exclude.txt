@@ -14,6 +14,7 @@ t5300-pack-object.sh 2 3  # read the write_pack_file/wrote_bytes value from GIT_
 t5510-fetch.sh 41  # fetch --atomic: git also prepares a create-only transaction for refs/remotes/origin/HEAD that the hook sees in its "preparing" state; rgit skips it when the symref exists (rgit #581)
 t5510-fetch.sh 221  # --negotiation-include: git sends "done" in the first request when the negotiator runs out, rgit waits for the ACKs and sends the common commit again (rgit #581)
 t7406-submodule-update.sh 12  # clone does not apply url.<base>.insteadOf to the scp-like URL "local:alias-submodule" (rgit #705)
+t4202-log.sh 41  # "log with various grep.patternType configurations": the reference git is built without PCRE, so -P fails there; rgit always supports -P (rgit #134)
 t7810-grep.sh 39 97 217 220  # "... errors without PCRE": the reference git is built without PCRE, so -P fails there; rgit always supports -P (rgit #134)
 t7300-clean.sh 54  # "avoid traversing into ignored directories" counts the directories-visited data of the read_directory region in GIT_TRACE2_PERF output, which rgit does not log yet (rgit #581)
 t4013-diff-various.sh 139 140 141 142 143 144 145 146 147 148 149 150 151 152 154 155  # format-patch: the signature and the --attach/--inline boundary hold rgit's version string (by design; the cases pass with the version replaced)
