@@ -32,6 +32,8 @@ jobs:
       # failure here, not a skip.
       GIT_TEST_HTTPD: "true"
       GIT_TEST_GIT_DAEMON: "true"
+      # svnserve scripts (t9113, t9126); svnserve comes with the legacy tools.
+      GIT_TEST_SVNSERVE: "1"
     steps:
       - uses: actions/checkout@v4
 
@@ -40,6 +42,17 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends apache2
           sudo systemctl stop apache2 || :
+
+      # svn, cvs, cvsps, Perforce, perl modules, is_IS locales, ... for the
+      # legacy-command scripts (t91xx-t99xx), which skip without them.
+      - name: Restore legacy tool downloads (Perforce, git-lfs)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/rgit-legacy-tools
+          key: legacy-tools-${{ hashFiles('ci/install-legacy-tools.sh') }}
+
+      - name: Install legacy-command tools
+        run: ci/install-legacy-tools.sh
 
       - name: Reference version and cache key
         id: pin

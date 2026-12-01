@@ -4,7 +4,8 @@
 # t96xx, gitweb t95xx, perl t9700, git-p4 t98xx, completion t990x) and the
 # locale/perl prerequisites of other scripts. Based on the Arch image the
 # lib-httpd.sh scripts run in (Apache); with BASE=rgit-httpd-test the first
-# step is a no-op.
+# step is a no-op. The Ubuntu CI runners install the same tools with
+# ci/install-legacy-tools.sh; keep the two in step.
 #
 #   docker build -f ci/legacy-test.Dockerfile -t rgit-legacy-test .
 #   docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:$PWD" -w "$PWD" \
