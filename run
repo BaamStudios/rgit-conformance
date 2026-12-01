@@ -176,6 +176,13 @@ build_reference() {
 # `git-http-backend` is the CGI lib-httpd.sh's Apache runs (rgit #692), see
 # make_httpd_wrapper.
 DASHED="git-upload-pack git-receive-pack git-upload-archive git-http-backend"
+# legacy hand-off, owner decision 2026-12-01: rgit hands these commands to an
+# installed git-<cmd> (rgit #710). Both install directories carry them, as for
+# a user who installed rgit plus git-svn/git-p4/...: strict links the
+# reference build's programs (they find rgit as `git` through PATH), fallback
+# links the wrapper (forwarded to the reference program, logged). Being in
+# GIT_TEST_INSTALLED, they are also on PATH (cvs runs git-cvsserver from PATH).
+LEGACY="git-svn git-p4 git-cvsimport git-cvsexportcommit git-cvsserver git-archimport git-quiltimport git-instaweb git-web--browse"
 
 make_fallback_install() {
 	local dir=$1
@@ -273,7 +280,7 @@ make_fallback_install() {
 		EOF
 	} >"$dir/git"
 	chmod +x "$dir/git"
-	for d in $DASHED scalar
+	for d in $DASHED scalar $LEGACY  # $LEGACY: legacy hand-off, owner decision 2026-12-01
 	do
 		ln -s git "$dir/$d"
 	done
@@ -313,6 +320,11 @@ make_strict_install() {
 	for d in $DASHED
 	do
 		ln -s git "$dir/$d"
+	done
+	# legacy hand-off, owner decision 2026-12-01
+	for d in $LEGACY
+	do
+		if test -x "$REF_BUILD/$d"; then ln -s "$REF_BUILD/$d" "$dir/$d"; fi
 	done
 	ln -s "$ROOT/test-tool/test-tool" "$dir/test-tool"
 }

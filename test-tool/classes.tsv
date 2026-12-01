@@ -28,6 +28,7 @@ xml-encode	A		junit output only
 online-cpus	A		expected value: number of CPUs that hook.jobs=-1 resolves to (t1800)
 pcre2-config	A		prerequisite probe of the PCRE2 library (t7812)
 regex	A		prerequisite probe of the platform regex/locale (t4210, t7810, t7812); `--bug` in t0070 checks the reference build's regex compat
+example-tap	A		prints sample TAP output for the test-lib unit-test output check (t0080)
 # Class B: data readers/writers, git's own reader checks what rgit wrote
 dump-cache-tree	B		reads the index cache-tree extension
 dump-split-index	B		reads split index
@@ -46,6 +47,7 @@ pkt-line pack	B		encodes request input; the git under test decodes it
 pkt-line pack-raw-stdin	B		encodes request input; the git under test decodes it
 pkt-line unpack	B		decodes the output of the git under test
 fsmonitor-client	B		queries the fsmonitor daemon of the git under test over its IPC socket (t7527)
+delete-gpgsig	B		rewrites a commit/tag object without its signature (t1016 fixture)
 # Class C: exercise code under test
 date	C	#74	date parsing/formatting (t0006)
 parse-options	C	#73	option parser (t0040)
@@ -98,6 +100,8 @@ path-utils prefix_path	C		path functions (t0060)
 path-utils print_path	C		path functions (t0060)
 path-utils relative_path	C		path functions (t0060)
 path-utils strip_path_suffix	C		path functions (t0060)
+lazy-init-name-hash	C		index name-hash initialisation (t3008)
+mergesort	C		internal list sort (t0071)
 # Not used by M1/M2 scripts yet; class fixed in advance (rgit issue #6)
 read-cache	B		reads the index
 write-cache	B		writes an index for rgit to read

@@ -62,11 +62,13 @@ do
 	case $1 in
 	-C)
 		test $# -ge 2 || exec "$REF_TEST_TOOL" "$@"
-		cd "$2" || exit 128
+		# A directory that cannot be entered: let the reference test-tool
+		# report it the way it does (it may read config first, t0017).
+		cd "$2" 2>/dev/null || exec "$REF_TEST_TOOL" "$@"
 		shift 2
 		;;
 	-C*)
-		cd "${1#-C}" || exit 128
+		cd "${1#-C}" 2>/dev/null || exec "$REF_TEST_TOOL" "$@"
 		shift
 		;;
 	*)
