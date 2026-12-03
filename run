@@ -385,6 +385,17 @@ make_strict_install() {
 	do
 		if test -x "$REF_BUILD/$d"; then link_prog "$REF_BUILD/$d" "$dir/$d"; fi
 	done
+	# The reference build tree also holds the script sources (git-*.perl,
+	# git-*.sh, git-*.py) and a few helpers; `git --list-cmds=main` lists
+	# them, so t1517 numbers its cases by them. Link them too, so the strict
+	# install lists the same commands (rgit-conformance, t1517).
+	for d in "$REF_BUILD"/git-*.perl "$REF_BUILD"/git-*.sh "$REF_BUILD"/git-*.py \
+		"$REF_BUILD"/git-remote-ftp "$REF_BUILD"/git-remote-ftps "$REF_BUILD"/git-sh-i18n--envsubst \
+		"$REF_BUILD"/git-remote-ftp.exe "$REF_BUILD"/git-remote-ftps.exe "$REF_BUILD"/git-sh-i18n--envsubst.exe
+	do
+		case "${d##*/}" in git-sh-i18n.sh|git-sh-setup.sh|git-mergetool--lib.sh) continue ;; esac
+		test -e "$d" && link_prog "$d" "$dir/$(basename "${d##*/}" .exe)"
+	done
 	ln -s "$ROOT/test-tool/test-tool" "$dir/test-tool"
 }
 
