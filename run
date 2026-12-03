@@ -598,11 +598,16 @@ run_one() {
 	printf '%-10s %-40s %s\n' "$pass" "$script" "$state" >&2
 }
 
-# GIT_SKIP_TESTS entries from exclude.txt ("t0000-basic.sh 12  # reason").
+# GIT_SKIP_TESTS entries from exclude.txt ("t0000-basic.sh 12  # reason"),
+# on Windows also from exclude-windows.txt.
 excluded_cases() {
-	local script=$1 prefix=${1%%-*}
-	test -f "$ROOT/exclude.txt" || return 0
-	sed -e 's/#.*//' "$ROOT/exclude.txt" |
+	local script=$1 prefix=${1%%-*} f files=
+	for f in "$ROOT/exclude.txt" ${ON_WINDOWS:+"$ROOT/exclude-windows.txt"}
+	do
+		test -f "$f" && files="$files $f"
+	done
+	test -n "$files" || return 0
+	sed -e 's/#.*//' $files |
 	awk -v s="$script" -v p="$prefix" '$1 == s { for (i = 2; i <= NF; i++) out = out (out ? " " : "") p "." $i } END { print out }'
 }
 

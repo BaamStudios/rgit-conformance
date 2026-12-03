@@ -1,0 +1,2 @@
+# Cases skipped on Windows only: <script> <case numbers>  # reason
+t0213-trace2-ancestry.sh 2 3 4 5  # the expected process chain (`sh.exe test-tool.exe`, git started through a sh bin-wrapper) is the layout of Git for Windows' own build tree; the harness starts test-tool through its dispatcher and git directly, so the names differ although rgit reports its ancestry correctly (rgit #684, owner decision 2026-12-03)
