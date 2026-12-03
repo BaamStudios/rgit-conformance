@@ -160,6 +160,33 @@ build_reference() {
 	note "built $(cat "$REF_BUILD/.rgit-conformance-built")"
 }
 
+# ---------------------------------------------------------------- windows
+# On Windows (MSYS2 / Git Bash) the programs are native .exe files, which only
+# run from a name ending in .exe when another native program starts them (rgit
+# starts `git` itself). A symbolic link to rgit.exe called `git` is not enough
+# there, so link_prog gives such programs a hard link (or copy) with the .exe
+# suffix. Everywhere else it is the plain `ln -s` the runner always used.
+case $(uname -s) in
+MINGW*|MSYS*|CYGWIN*) ON_WINDOWS=1 ;;
+*) ON_WINDOWS= ;;
+esac
+
+# link_prog TARGET NAME: make NAME run TARGET.
+link_prog() {
+	local target=$1 name=$2
+	if test -n "$ON_WINDOWS"
+	then
+		case "$target" in
+		*.exe) ;;
+		*) test -f "$target.exe" && target=$target.exe ;;
+		esac
+		case "$target" in
+		*.exe) rm -f "$name.exe"; ln "$target" "$name.exe" 2>/dev/null || cp "$target" "$name.exe"; return ;;
+		esac
+	fi
+	ln -s "$target" "$name"
+}
+
 # ---------------------------------------------------------------- install dirs
 # Directory used as GIT_TEST_INSTALLED for the rgit passes.
 #
@@ -293,7 +320,7 @@ make_strict_install() {
 	mkdir -p "$dir"
 	if "$RGIT_BIN" --exec-path >/dev/null 2>&1
 	then
-		ln -s "$RGIT_BIN" "$dir/git"
+		link_prog "$RGIT_BIN" "$dir/git"
 	else
 		# rgit: stub until rgit implements --exec-path (rgit #73).
 		{
@@ -316,15 +343,15 @@ make_strict_install() {
 	# rgit's own git-sh-setup / git-sh-i18n (rgit #432); older rgit
 	# without the option simply has none.
 	"$RGIT_BIN" --install-shell-libs="$dir" 2>/dev/null || :
-	ln -s "$RGIT_BIN" "$dir/scalar"  # rgit #824
+	link_prog "$RGIT_BIN" "$dir/scalar"  # rgit #824
 	for d in $DASHED
 	do
-		ln -s git "$dir/$d"
+		if test -n "$ON_WINDOWS"; then link_prog "$dir/git" "$dir/$d"; else ln -s git "$dir/$d"; fi
 	done
 	# legacy hand-off, owner decision 2026-12-01
 	for d in $LEGACY
 	do
-		if test -x "$REF_BUILD/$d"; then ln -s "$REF_BUILD/$d" "$dir/$d"; fi
+		if test -x "$REF_BUILD/$d"; then link_prog "$REF_BUILD/$d" "$dir/$d"; fi
 	done
 	ln -s "$ROOT/test-tool/test-tool" "$dir/test-tool"
 }
@@ -352,9 +379,9 @@ make_build_overlay() {
 	for e in "$REF_BUILD"/t/helper/* "$REF_BUILD"/t/helper/.[!.]*
 	do
 		test -e "$e" || test -L "$e" || continue
-		test "${e##*/}" = test-tool || ln -s "$e" "$dir/t/helper/${e##*/}"
+		case "${e##*/}" in test-tool|test-tool.exe) ;; *) ln -s "$e" "$dir/t/helper/${e##*/}" ;; esac
 	done
-	ln -s "$ROOT/test-tool/test-tool" "$dir/t/helper/test-tool"
+	ln -s "$ROOT/test-tool/test-tool" "$dir/t/helper/test-tool${ON_WINDOWS:+.exe}"
 }
 
 # ---------------------------------------------------------------- web server
