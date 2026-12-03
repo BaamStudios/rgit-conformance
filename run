@@ -211,8 +211,40 @@ DASHED="git-upload-pack git-receive-pack git-upload-archive git-http-backend"
 # GIT_TEST_INSTALLED, they are also on PATH (cvs runs git-cvsserver from PATH).
 LEGACY="git-svn git-p4 git-cvsimport git-cvsexportcommit git-cvsserver git-archimport git-quiltimport git-instaweb git-web--browse"
 
+# The native wrapper (fallback-git/fallback-git.c), same behaviour as the bash
+# one below. It is what the fallback pass uses on Windows, where test-lib wants
+# a native git.exe and rgit cannot start a script as `git`; elsewhere only with
+# RGIT_FALLBACK_NATIVE=1 (selftest/fallback-wrapper.sh compares the two).
+make_fallback_native_install() {
+	local dir=$1 cc=${CC:-gcc} exe= libs= d rgit ref impl sh
+	rm -rf "$dir"
+	mkdir -p "$dir"
+	command -v "$cc" >/dev/null 2>&1 || die "the native fallback wrapper needs a C compiler ($cc)"
+	if test -n "$ON_WINDOWS"
+	then
+		exe=.exe libs=-lshell32
+		rgit=$(cygpath -m "$RGIT_BIN") ref=$(cygpath -m "$REF_BUILD")
+		impl=$(cygpath -m "$IMPLEMENTED") sh=$(cygpath -m "$(command -v sh)")
+	else
+		rgit=$RGIT_BIN ref=$REF_BUILD impl=$IMPLEMENTED sh=$(command -v sh)
+	fi
+	"$cc" -O2 -o "$dir/git$exe" "$ROOT/fallback-git/fallback-git.c" $libs ||
+		die "cannot build fallback-git/fallback-git.c"
+	printf 'RGIT=%s\nREF=%s\nIMPLEMENTED=%s\nSH=%s\n' "$rgit" "$ref" "$impl" "$sh" >"$dir/.fallback-git.conf"
+	for d in $DASHED scalar $LEGACY
+	do
+		link_prog "$dir/git" "$dir/$d"
+	done
+	ln -s "$ROOT/test-tool/test-tool" "$dir/test-tool"
+}
+
 make_fallback_install() {
 	local dir=$1
+	if test -n "$ON_WINDOWS" || test -n "${RGIT_FALLBACK_NATIVE:-}"
+	then
+		make_fallback_native_install "$dir"
+		return
+	fi
 	rm -rf "$dir"
 	mkdir -p "$dir"
 	{
