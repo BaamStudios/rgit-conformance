@@ -385,6 +385,17 @@ make_strict_install() {
 	do
 		if test -x "$REF_BUILD/$d"; then link_prog "$REF_BUILD/$d" "$dir/$d"; fi
 	done
+	# The reference build tree also holds the script sources (git-*.perl,
+	# git-*.sh, git-*.py) and a few helpers; `git --list-cmds=main` lists
+	# them, so t1517 numbers its cases by them. Link them too, so the strict
+	# install lists the same commands (rgit-conformance, t1517).
+	for d in "$REF_BUILD"/git-*.perl "$REF_BUILD"/git-*.sh "$REF_BUILD"/git-*.py \
+		"$REF_BUILD"/git-remote-ftp "$REF_BUILD"/git-remote-ftps "$REF_BUILD"/git-sh-i18n--envsubst \
+		"$REF_BUILD"/git-remote-ftp.exe "$REF_BUILD"/git-remote-ftps.exe "$REF_BUILD"/git-sh-i18n--envsubst.exe
+	do
+		case "${d##*/}" in git-sh-i18n.sh|git-sh-setup.sh|git-mergetool--lib.sh) continue ;; esac
+		test -e "$d" && link_prog "$d" "$dir/$(basename "${d##*/}" .exe)"
+	done
 	ln -s "$ROOT/test-tool/test-tool" "$dir/test-tool"
 }
 
@@ -587,11 +598,16 @@ run_one() {
 	printf '%-10s %-40s %s\n' "$pass" "$script" "$state" >&2
 }
 
-# GIT_SKIP_TESTS entries from exclude.txt ("t0000-basic.sh 12  # reason").
+# GIT_SKIP_TESTS entries from exclude.txt ("t0000-basic.sh 12  # reason"),
+# on Windows also from exclude-windows.txt.
 excluded_cases() {
-	local script=$1 prefix=${1%%-*}
-	test -f "$ROOT/exclude.txt" || return 0
-	sed -e 's/#.*//' "$ROOT/exclude.txt" |
+	local script=$1 prefix=${1%%-*} f files=
+	for f in "$ROOT/exclude.txt" ${ON_WINDOWS:+"$ROOT/exclude-windows.txt"}
+	do
+		test -f "$f" && files="$files $f"
+	done
+	test -n "$files" || return 0
+	sed -e 's/#.*//' $files |
 	awk -v s="$script" -v p="$prefix" '$1 == s { for (i = 2; i <= NF; i++) out = out (out ? " " : "") p "." $i } END { print out }'
 }
 
