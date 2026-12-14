@@ -70,7 +70,7 @@ CHECK_STATUS=
 UPDATE_BASELINE=
 HASH=
 REF_FORMAT=
-JOBS=$(nproc 2>/dev/null || echo 4)
+JOBS=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
 BUILD_ONLY=
 TIMEOUT=1800
 SCRIPTS=()
@@ -103,6 +103,17 @@ do
 	esac
 	shift
 done
+
+# macOS has no timeout(1) unless coreutils is installed (then as gtimeout).
+if command -v timeout >/dev/null 2>&1
+then
+	TIMEOUT_CMD=timeout
+elif command -v gtimeout >/dev/null 2>&1
+then
+	TIMEOUT_CMD=gtimeout
+else
+	die "timeout(1) not found (macOS: brew install coreutils)"
+fi
 
 # A variant name keeps results of whole-suite switches apart.
 VARIANT=$(printf '%s\n' $HASH $REF_FORMAT | paste -sd- -)
@@ -590,7 +601,7 @@ run_one() {
 	(
 		cd "$ROOT/t" &&
 		env "${env[@]}" \
-			timeout "$TIMEOUT" "${TEST_SHELL:-/bin/sh}" "./$script" </dev/null >>"$tap" 2>"$dir/$script.stderr"
+			$TIMEOUT_CMD "$TIMEOUT" "${TEST_SHELL:-/bin/sh}" "./$script" </dev/null >>"$tap" 2>"$dir/$script.stderr"
 	) || rc=$?
 	parse_tap "$tap" "$dir/$script.tsv" "$dir/$script.meta" "$rc"
 	local state
@@ -929,7 +940,7 @@ fi
 SEL=()
 if test ${#SCRIPTS[@]} -eq 0
 then
-	mapfile -t SEL < <(all_scripts)
+	while IFS= read -r s; do SEL+=("$s"); done < <(all_scripts)  # no mapfile: bash 3.2 on macOS
 else
 	for s in "${SCRIPTS[@]}"
 	do

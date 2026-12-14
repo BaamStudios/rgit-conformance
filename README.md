@@ -180,6 +180,27 @@ updates) the pull request "Refresh STATUS/baseline" when either file changed.
 Regressions it finds are listed in that pull request; the baseline is only
 lowered when the pull request is merged.
 
+### Platform baselines (macOS, Windows)
+
+The cases that pass differ per platform (case-insensitive and normalising file
+systems, no POSIX modes or symbolic links on Windows, BSD userland). rgit's
+`Conformance` workflow runs the suite on `macos-latest` and `windows-latest`
+with a baseline per platform: `baseline-macos.txt` and `baseline-windows.txt`
+(`./run --baseline baseline-macos.txt`). The format is that of `baseline.txt`.
+
+- As long as the platform's baseline file does not exist, the job only
+  records: it runs `--update-baseline` into the job's temporary directory and
+  uploads `baseline-<platform>.txt` and `STATUS-<platform>.md` as the artifact
+  `conformance-results-<platform>`. Commit both files from the artifact
+  (review them first) to turn the job into a gate.
+- Once the baseline file exists, the job runs `--check`: a case that passed
+  there and fails now is a regression and fails the job.
+- On Windows `exclude-windows.txt` applies as well. The reference git is built
+  from the pinned version in MSYS2 (MINGW64), so `uname -s` is `MINGW64_NT-*`
+  and the `MINGW` prerequisite is true, as in Git for Windows.
+- macOS needs GNU `timeout` (`brew install coreutils`); `run` itself works
+  with bash 3.2.
+
 ### Variants
 
 `--hash sha256` sets `GIT_TEST_DEFAULT_HASH`, `--ref-format reftable` sets
